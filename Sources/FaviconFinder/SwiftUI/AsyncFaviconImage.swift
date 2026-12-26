@@ -7,17 +7,17 @@
 
 import SwiftUI
 
-struct AsyncFaviconImage<Content: View, Placeholder: View>: View {
-    var url: URL?
-    var configuration: FaviconFinder.Configuration = .defaultConfiguration
-    let pickIcon: (([FaviconURL]) -> FaviconURL)?
-    let content: ((SwiftUI.Image) -> Content)
-    let placeholder: () -> Placeholder
+public struct AsyncFaviconImage<Content: View, Placeholder: View>: View {
+    public var url: URL?
+    public var configuration: FaviconFinder.Configuration = .defaultConfiguration
+    public let pickIcon: (([FaviconURL]) -> FaviconURL)?
+    public let content: ((SwiftUI.Image) -> Content)
+    public let placeholder: () -> Placeholder
     
     @State var image: SwiftUI.Image?
     @State var task: Task<Void, Never>?
     
-    var body: some View {
+    public var body: some View {
         Group {
             if let image {
                 content(image)
@@ -51,7 +51,7 @@ struct AsyncFaviconImage<Content: View, Placeholder: View>: View {
         #endif
     }
     
-    func load() async {
+    private func load() async {
         guard let url else {
             image = nil
             return
