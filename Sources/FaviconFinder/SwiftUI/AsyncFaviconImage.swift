@@ -8,6 +8,15 @@
 import SwiftUI
 
 public struct AsyncFaviconImage<Content: View, Placeholder: View>: View {
+    public init(url: URL? = nil, configuration: FaviconFinder.Configuration, pickIcon: (([FaviconURL]) -> FaviconURL)?, content: @escaping (SwiftUI.Image) -> Content, placeholder: @escaping () -> Placeholder) {
+        self.url = url
+        self.configuration = configuration
+        self.pickIcon = pickIcon
+        self.content = content
+        self.placeholder = placeholder
+        self.image = image
+        self.task = task
+    }
     public var url: URL?
     public var configuration: FaviconFinder.Configuration = .defaultConfiguration
     public let pickIcon: (([FaviconURL]) -> FaviconURL)?
